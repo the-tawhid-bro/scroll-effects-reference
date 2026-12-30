@@ -4,6 +4,38 @@ A practical reference of **20 scroll effects** for modern websites: what each on
 
 Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://www.instagram.com/crownzdesigns/) — [watch the reel](https://www.instagram.com/reel/DhWTlKhho9L/). All clips in `clips/` are original animations generated with ffmpeg (`build_clips.py`) — no frames from the reel are used — and all notes, recipes, and example code here are original.
 
+## Install the agent skill
+
+One command installs the `scroll-effects` skill into your coding agent
+(Claude Code, Codex, Cursor, and 75+ others) using the
+[skills CLI](https://skills.sh):
+
+```bash
+npx skills add the-tawhid-bro/scroll-effects-reference
+```
+
+Add `-g` to install it for every project instead of just the current one:
+
+```bash
+npx skills add the-tawhid-bro/scroll-effects-reference -g
+```
+
+Prefer manual? Download just the skill file:
+
+```bash
+mkdir -p ~/.claude/skills/scroll-effects
+curl -o ~/.claude/skills/scroll-effects/SKILL.md \
+  https://raw.githubusercontent.com/the-tawhid-bro/scroll-effects-reference/main/skills/scroll-effects/SKILL.md
+```
+
+Or grab the full pack (clips + examples + skill) from the
+[latest release](https://github.com/the-tawhid-bro/scroll-effects-reference/releases/latest),
+or clone everything:
+
+```bash
+git clone https://github.com/the-tawhid-bro/scroll-effects-reference.git
+```
+
 ## All 20 clips
 
 Click a clip for the MP4. Every clip is an original ffmpeg animation.
