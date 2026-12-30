@@ -2,17 +2,25 @@
 
 A practical reference of **20 scroll effects** for modern websites: what each one does, when to use it, and how to build it with CSS, GSAP ScrollTrigger, or Framer Motion.
 
-Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://www.instagram.com/crownzdesigns/) — [watch the reel](https://www.instagram.com/reel/DhWTlKhho9L/). Frames in `visuals/` are screenshots from that reel, kept for reference with credit; all notes, recipes, and example code here are original.
+Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://www.instagram.com/crownzdesigns/) — [watch the reel](https://www.instagram.com/reel/DhWTlKhho9L/). All clips in `clips/` are original animations generated with ffmpeg (`build_clips.py`) — no frames from the reel are used — and all notes, recipes, and example code here are original.
 
-![All 20 scroll effects](visuals/contact-sheet.jpg)
+## All 20 clips
 
-*Frames cut from the original reel, credited below. Each effect section also
-carries its own frame.*
+Click a clip for the MP4. Every clip is an original ffmpeg animation.
+
+<table>
+<tr><td align="center"><a href="clips/sticky-headers.mp4"><img src="clips/sticky-headers.gif" width="210" alt="Sticky Headers clip"></a><br><b>1. Sticky Headers</b></td><td align="center"><a href="clips/footer-reveal.mp4"><img src="clips/footer-reveal.gif" width="210" alt="Footer Reveal clip"></a><br><b>2. Footer Reveal</b></td><td align="center"><a href="clips/scale-up-headline.mp4"><img src="clips/scale-up-headline.gif" width="210" alt="Scale-up Headline clip"></a><br><b>3. Scale-up Headline</b></td><td align="center"><a href="clips/card-flip-in.mp4"><img src="clips/card-flip-in.gif" width="210" alt="Card Flip In clip"></a><br><b>4. Card Flip In</b></td></tr>
+<tr><td align="center"><a href="clips/skew-scroll.mp4"><img src="clips/skew-scroll.gif" width="210" alt="Skew Scroll clip"></a><br><b>5. Skew Scroll</b></td><td align="center"><a href="clips/expanding-video.mp4"><img src="clips/expanding-video.gif" width="210" alt="Expanding Video clip"></a><br><b>6. Expanding Video</b></td><td align="center"><a href="clips/cards-fan-out.mp4"><img src="clips/cards-fan-out.gif" width="210" alt="Cards Fan Out clip"></a><br><b>7. Cards Fan Out</b></td><td align="center"><a href="clips/timeline-fill.mp4"><img src="clips/timeline-fill.gif" width="210" alt="Timeline Fill clip"></a><br><b>8. Timeline Fill</b></td></tr>
+<tr><td align="center"><a href="clips/text-mask-window.mp4"><img src="clips/text-mask-window.gif" width="210" alt="Text Mask Window clip"></a><br><b>9. Text Mask Window</b></td><td align="center"><a href="clips/zigzag-slide-in.mp4"><img src="clips/zigzag-slide-in.gif" width="210" alt="Zigzag Slide-in clip"></a><br><b>10. Zigzag Slide-in</b></td><td align="center"><a href="clips/pinned-phone.mp4"><img src="clips/pinned-phone.gif" width="210" alt="Pinned Phone clip"></a><br><b>11. Pinned Phone</b></td><td align="center"><a href="clips/3d-tilt-flatten.mp4"><img src="clips/3d-tilt-flatten.gif" width="210" alt="3D Tilt Flatten clip"></a><br><b>12. 3D Tilt Flatten</b></td></tr>
+<tr><td align="center"><a href="clips/section-dots.mp4"><img src="clips/section-dots.gif" width="210" alt="Section Dots clip"></a><br><b>13. Section Dots</b></td><td align="center"><a href="clips/letter-spread.mp4"><img src="clips/letter-spread.gif" width="210" alt="Letter Spread clip"></a><br><b>14. Letter Spread</b></td><td align="center"><a href="clips/depth-tunnel.mp4"><img src="clips/depth-tunnel.gif" width="210" alt="Depth Tunnel clip"></a><br><b>15. Depth Tunnel</b></td><td align="center"><a href="clips/sticky-cta.mp4"><img src="clips/sticky-cta.gif" width="210" alt="Sticky CTA clip"></a><br><b>16. Sticky CTA</b></td></tr>
+<tr><td align="center"><a href="clips/scrub-sequence.mp4"><img src="clips/scrub-sequence.gif" width="210" alt="Scrub Sequence clip"></a><br><b>17. Scrub Sequence</b></td><td align="center"><a href="clips/scatter-gallery.mp4"><img src="clips/scatter-gallery.gif" width="210" alt="Scatter Gallery clip"></a><br><b>18. Scatter Gallery</b></td><td align="center"><a href="clips/collapsing-strips.mp4"><img src="clips/collapsing-strips.gif" width="210" alt="Collapsing Strips clip"></a><br><b>19. Collapsing Strips</b></td><td align="center"><a href="clips/zoom-out-grid.mp4"><img src="clips/zoom-out-grid.gif" width="210" alt="Zoom-out Grid clip"></a><br><b>20. Zoom-out Grid</b></td></tr>
+</table>
 
 ## What's in this repo
 
-- **`visuals/`** — one frame per effect cut from the showcase reel, plus the
-  contact sheet above.
+- **`clips/`** — one original animated clip per effect, generated with
+  ffmpeg (`build_clips.py`): MP4 for direct use, GIF so it plays inline in
+  this README. No third-party footage, so no copyright issues.
 - **`examples/`** — ready-to-use code: one self-contained HTML file per
   effect (vanilla CSS/JS, no build step). Open
   [`examples/index.html`](examples/index.html) and scroll, or copy an example
@@ -48,7 +56,9 @@ carries its own frame.*
 
 ## 1. Sticky Headers
 
-![sticky-headers](visuals/01-sticky-headers.jpg)
+![Sticky Headers clip](clips/sticky-headers.gif)
+
+**Clip:** [`clips/sticky-headers.mp4`](clips/sticky-headers.mp4)
 
 **Ready-to-use example:** [`examples/sticky-headers.html`](examples/sticky-headers.html) — open it and scroll.
 
@@ -62,7 +72,9 @@ carries its own frame.*
 
 ## 2. Footer Reveal
 
-![footer-reveal](visuals/02-footer-reveal.jpg)
+![Footer Reveal clip](clips/footer-reveal.gif)
+
+**Clip:** [`clips/footer-reveal.mp4`](clips/footer-reveal.mp4)
 
 **Ready-to-use example:** [`examples/footer-reveal.html`](examples/footer-reveal.html) — open it and scroll.
 
@@ -76,7 +88,9 @@ carries its own frame.*
 
 ## 3. Scale-up Headline
 
-![scale-up-headline](visuals/03-scale-up-headline.jpg)
+![Scale-up Headline clip](clips/scale-up-headline.gif)
+
+**Clip:** [`clips/scale-up-headline.mp4`](clips/scale-up-headline.mp4)
 
 **Ready-to-use example:** [`examples/scale-up-headline.html`](examples/scale-up-headline.html) — open it and scroll.
 
@@ -90,7 +104,9 @@ carries its own frame.*
 
 ## 4. Card Flip In
 
-![card-flip-in](visuals/04-card-flip-in.jpg)
+![Card Flip In clip](clips/card-flip-in.gif)
+
+**Clip:** [`clips/card-flip-in.mp4`](clips/card-flip-in.mp4)
 
 **Ready-to-use example:** [`examples/card-flip-in.html`](examples/card-flip-in.html) — open it and scroll.
 
@@ -104,7 +120,9 @@ carries its own frame.*
 
 ## 5. Skew Scroll
 
-![skew-scroll](visuals/05-skew-scroll.jpg)
+![Skew Scroll clip](clips/skew-scroll.gif)
+
+**Clip:** [`clips/skew-scroll.mp4`](clips/skew-scroll.mp4)
 
 **Ready-to-use example:** [`examples/skew-scroll.html`](examples/skew-scroll.html) — open it and scroll.
 
@@ -118,7 +136,9 @@ carries its own frame.*
 
 ## 6. Expanding Video
 
-![expanding-video](visuals/06-expanding-video.jpg)
+![Expanding Video clip](clips/expanding-video.gif)
+
+**Clip:** [`clips/expanding-video.mp4`](clips/expanding-video.mp4)
 
 **Ready-to-use example:** [`examples/expanding-video.html`](examples/expanding-video.html) — open it and scroll.
 
@@ -132,7 +152,9 @@ carries its own frame.*
 
 ## 7. Cards Fan Out
 
-![cards-fan-out](visuals/07-cards-fan-out.jpg)
+![Cards Fan Out clip](clips/cards-fan-out.gif)
+
+**Clip:** [`clips/cards-fan-out.mp4`](clips/cards-fan-out.mp4)
 
 **Ready-to-use example:** [`examples/cards-fan-out.html`](examples/cards-fan-out.html) — open it and scroll.
 
@@ -146,7 +168,9 @@ carries its own frame.*
 
 ## 8. Timeline Fill
 
-![timeline-fill](visuals/08-timeline-fill.jpg)
+![Timeline Fill clip](clips/timeline-fill.gif)
+
+**Clip:** [`clips/timeline-fill.mp4`](clips/timeline-fill.mp4)
 
 **Ready-to-use example:** [`examples/timeline-fill.html`](examples/timeline-fill.html) — open it and scroll.
 
@@ -160,7 +184,9 @@ carries its own frame.*
 
 ## 9. Text Mask Window
 
-![text-mask-window](visuals/09-text-mask-window.jpg)
+![Text Mask Window clip](clips/text-mask-window.gif)
+
+**Clip:** [`clips/text-mask-window.mp4`](clips/text-mask-window.mp4)
 
 **Ready-to-use example:** [`examples/text-mask-window.html`](examples/text-mask-window.html) — open it and scroll.
 
@@ -174,7 +200,9 @@ carries its own frame.*
 
 ## 10. Zigzag Slide-in
 
-![zigzag-slide-in](visuals/10-zigzag-slide-in.jpg)
+![Zigzag Slide-in clip](clips/zigzag-slide-in.gif)
+
+**Clip:** [`clips/zigzag-slide-in.mp4`](clips/zigzag-slide-in.mp4)
 
 **Ready-to-use example:** [`examples/zigzag-slide-in.html`](examples/zigzag-slide-in.html) — open it and scroll.
 
@@ -188,7 +216,9 @@ carries its own frame.*
 
 ## 11. Pinned Phone
 
-![pinned-phone](visuals/11-pinned-phone.jpg)
+![Pinned Phone clip](clips/pinned-phone.gif)
+
+**Clip:** [`clips/pinned-phone.mp4`](clips/pinned-phone.mp4)
 
 **Ready-to-use example:** [`examples/pinned-phone.html`](examples/pinned-phone.html) — open it and scroll.
 
@@ -202,7 +232,9 @@ carries its own frame.*
 
 ## 12. 3D Tilt Flatten
 
-![3d-tilt-flatten](visuals/12-3d-tilt-flatten.jpg)
+![3D Tilt Flatten clip](clips/3d-tilt-flatten.gif)
+
+**Clip:** [`clips/3d-tilt-flatten.mp4`](clips/3d-tilt-flatten.mp4)
 
 **Ready-to-use example:** [`examples/3d-tilt-flatten.html`](examples/3d-tilt-flatten.html) — open it and scroll.
 
@@ -216,7 +248,9 @@ carries its own frame.*
 
 ## 13. Section Dots
 
-![section-dots](visuals/13-section-dots.jpg)
+![Section Dots clip](clips/section-dots.gif)
+
+**Clip:** [`clips/section-dots.mp4`](clips/section-dots.mp4)
 
 **Ready-to-use example:** [`examples/section-dots.html`](examples/section-dots.html) — open it and scroll.
 
@@ -230,7 +264,9 @@ carries its own frame.*
 
 ## 14. Letter Spread
 
-![letter-spread](visuals/14-letter-spread.jpg)
+![Letter Spread clip](clips/letter-spread.gif)
+
+**Clip:** [`clips/letter-spread.mp4`](clips/letter-spread.mp4)
 
 **Ready-to-use example:** [`examples/letter-spread.html`](examples/letter-spread.html) — open it and scroll.
 
@@ -244,7 +280,9 @@ carries its own frame.*
 
 ## 15. Depth Tunnel
 
-![depth-tunnel](visuals/15-depth-tunnel.jpg)
+![Depth Tunnel clip](clips/depth-tunnel.gif)
+
+**Clip:** [`clips/depth-tunnel.mp4`](clips/depth-tunnel.mp4)
 
 **Ready-to-use example:** [`examples/depth-tunnel.html`](examples/depth-tunnel.html) — open it and scroll.
 
@@ -258,7 +296,9 @@ carries its own frame.*
 
 ## 16. Sticky CTA
 
-![sticky-cta](visuals/16-sticky-cta.jpg)
+![Sticky CTA clip](clips/sticky-cta.gif)
+
+**Clip:** [`clips/sticky-cta.mp4`](clips/sticky-cta.mp4)
 
 **Ready-to-use example:** [`examples/sticky-cta.html`](examples/sticky-cta.html) — open it and scroll.
 
@@ -272,7 +312,9 @@ carries its own frame.*
 
 ## 17. Scrub Sequence
 
-![scrub-sequence](visuals/17-scrub-sequence.jpg)
+![Scrub Sequence clip](clips/scrub-sequence.gif)
+
+**Clip:** [`clips/scrub-sequence.mp4`](clips/scrub-sequence.mp4)
 
 **Ready-to-use example:** [`examples/scrub-sequence.html`](examples/scrub-sequence.html) — open it and scroll.
 
@@ -286,7 +328,9 @@ carries its own frame.*
 
 ## 18. Scatter Gallery
 
-![scatter-gallery](visuals/18-scatter-gallery.jpg)
+![Scatter Gallery clip](clips/scatter-gallery.gif)
+
+**Clip:** [`clips/scatter-gallery.mp4`](clips/scatter-gallery.mp4)
 
 **Ready-to-use example:** [`examples/scatter-gallery.html`](examples/scatter-gallery.html) — open it and scroll.
 
@@ -300,7 +344,9 @@ carries its own frame.*
 
 ## 19. Collapsing Strips
 
-![collapsing-strips](visuals/19-collapsing-strips.jpg)
+![Collapsing Strips clip](clips/collapsing-strips.gif)
+
+**Clip:** [`clips/collapsing-strips.mp4`](clips/collapsing-strips.mp4)
 
 **Ready-to-use example:** [`examples/collapsing-strips.html`](examples/collapsing-strips.html) — open it and scroll.
 
@@ -314,7 +360,9 @@ carries its own frame.*
 
 ## 20. Zoom-out Grid
 
-![zoom-out-grid](visuals/20-zoom-out-grid.jpg)
+![Zoom-out Grid clip](clips/zoom-out-grid.gif)
+
+**Clip:** [`clips/zoom-out-grid.mp4`](clips/zoom-out-grid.mp4)
 
 **Ready-to-use example:** [`examples/zoom-out-grid.html`](examples/zoom-out-grid.html) — open it and scroll.
 

@@ -4,7 +4,7 @@ Instructions for AI agents working with this repository.
 
 ## What this repo is
 
-A reference of 20 website scroll effects: visual frames (`visuals/`),
+A reference of 20 website scroll effects: original animated clips (`clips/`),
 ready-to-use standalone examples (`examples/`), written recipes (`README.md`),
 and an agent skill (`skills/scroll-effects/SKILL.md`).
 
@@ -22,12 +22,13 @@ and an agent skill (`skills/scroll-effects/SKILL.md`).
 
 - New effect = one row in the README table, one README section (what / best
   for / how / difficulty), one self-contained `examples/<slug>.html`, one
-  visual frame in `visuals/`, and one line in the SKILL.md index.
+  original clip in `clips/` (MP4 + GIF via `build_clips.py`), a cell in the
+  README clips grid, and one line in the SKILL.md index.
 - Examples must stay single-file and dependency-free: inline CSS/JS, no CDN,
   no build step. Regenerate them with `python3 build_examples.py` after
   editing that script — do not hand-edit generated example files.
-- Visual frames from third-party videos must keep their credit in README and
-  SKILL.md, and stay small (reference screenshots, not redistribution).
+- Clips must stay original: generate them with `build_clips.py` (Pillow +
+  ffmpeg). Never cut frames or clips from third-party videos into this repo.
 - Keep the house style: paper `#F6F5F1`, ink `#16130E`, one accent `#FF3B1F`,
   dot-grid texture. No neon.
 
