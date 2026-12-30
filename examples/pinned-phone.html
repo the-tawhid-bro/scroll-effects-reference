@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Pinned Phone — Scroll Effects Reference</title>
+<!-- Ready-to-use example: open this file in a browser and scroll.
+     Part of https://github.com/the-tawhid-bro/scroll-effects-reference -->
+<style>
+:root{--paper:#F6F5F1;--ink:#16130E;--accent:#FF3B1F;--card:#FFFFFF;--line:#E3DED2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);
+background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.tag{position:fixed;top:14px;left:14px;z-index:50;background:var(--ink);color:var(--paper);
+padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.tag b{color:var(--accent)}
+.hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;font-size:13px;
+background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;text-align:center}
+h1{font-size:clamp(40px,8vw,96px);line-height:.95;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:clamp(28px,5vw,52px);margin:0 0 12px;letter-spacing:-.01em}
+p{max-width:560px;font-size:18px;line-height:1.55;color:#4A453A}
+.accent{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;
+box-shadow:0 10px 30px rgba(22,19,14,.07);text-align:left}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.layout{display:grid;grid-template-columns:1fr 1fr;width:min(1000px,100%);gap:40px;align-items:start}
+.phonewrap{position:sticky;top:12vh;display:flex;justify-content:center}
+.phone{width:250px;height:510px;border:12px solid var(--ink);border-radius:44px;overflow:hidden;position:relative;background:#000}
+.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;
+font-size:30px;font-weight:800;opacity:0;transition:opacity .5s}
+.screen.on{opacity:1}
+.feat{min-height:90vh;display:flex;flex-direction:column;justify-content:center;text-align:left}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.phonewrap{top:8vh}}
+</style>
+</head>
+<body>
+<div class="tag"><b>11</b> Pinned Phone</div>
+
+<section><h1>Pinned Phone</h1><p>Classic app landing page pattern.</p></section>
+<section><div class="layout"><div class="phonewrap"><div class="phone"><div class="screen" style="background:hsl(210 80% 60%)">Screen 1</div><div class="screen" style="background:hsl(250 80% 60%)">Screen 2</div><div class="screen" style="background:hsl(290 80% 60%)">Screen 3</div><div class="screen" style="background:hsl(330 80% 60%)">Screen 4</div></div></div>
+<div id="feats"><div class="feat"><h2>Feature 1</h2><p>The phone stays pinned while this text scrolls; the screen crossfades to match.</p></div><div class="feat"><h2>Feature 2</h2><p>The phone stays pinned while this text scrolls; the screen crossfades to match.</p></div><div class="feat"><h2>Feature 3</h2><p>The phone stays pinned while this text scrolls; the screen crossfades to match.</p></div><div class="feat"><h2>Feature 4</h2><p>The phone stays pinned while this text scrolls; the screen crossfades to match.</p></div></div></div></section>
+
+<div class="hint">Scroll ↓</div>
+<script>
+const screens=[...document.querySelectorAll('.screen')],feats=[...document.querySelectorAll('.feat')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+const i=feats.indexOf(e.target);screens.forEach((s,j)=>s.classList.toggle('on',i===j));}}),{threshold:.55});
+feats.forEach(f=>io.observe(f));screens[0].classList.add('on');
+</script>
+</body>
+</html>

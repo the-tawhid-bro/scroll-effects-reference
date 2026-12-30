@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples — Scroll Effects Reference</title>
+<style>
+:root{--paper:#F6F5F1;--ink:#16130E;--accent:#FF3B1F;--card:#FFFFFF;--line:#E3DED2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);
+background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.tag{position:fixed;top:14px;left:14px;z-index:50;background:var(--ink);color:var(--paper);
+padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.tag b{color:var(--accent)}
+.hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;font-size:13px;
+background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;text-align:center}
+h1{font-size:clamp(40px,8vw,96px);line-height:.95;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:clamp(28px,5vw,52px);margin:0 0 12px;letter-spacing:-.01em}
+p{max-width:560px;font-size:18px;line-height:1.55;color:#4A453A}
+.accent{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;
+box-shadow:0 10px 30px rgba(22,19,14,.07);text-align:left}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;width:min(1000px,100%)}
+.item{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);font-weight:700;font-size:18px}
+.item:hover{border-color:var(--accent)}
+.num{color:var(--accent);font-variant-numeric:tabular-nums}
+</style></head><body>
+<section><h1>20 Scroll Effects</h1>
+<p>Every example is a single self-contained HTML file. Open one and scroll — then copy the code into your project.</p>
+<div class="list"><a class="card item" href="sticky-headers.html"><span class="num">01</span>Sticky Headers</a><a class="card item" href="footer-reveal.html"><span class="num">02</span>Footer Reveal</a><a class="card item" href="scale-up-headline.html"><span class="num">03</span>Scale-up Headline</a><a class="card item" href="card-flip-in.html"><span class="num">04</span>Card Flip In</a><a class="card item" href="skew-scroll.html"><span class="num">05</span>Skew Scroll</a><a class="card item" href="expanding-video.html"><span class="num">06</span>Expanding Video</a><a class="card item" href="cards-fan-out.html"><span class="num">07</span>Cards Fan Out</a><a class="card item" href="timeline-fill.html"><span class="num">08</span>Timeline Fill</a><a class="card item" href="text-mask-window.html"><span class="num">09</span>Text Mask Window</a><a class="card item" href="zigzag-slide-in.html"><span class="num">10</span>Zigzag Slide-in</a><a class="card item" href="pinned-phone.html"><span class="num">11</span>Pinned Phone</a><a class="card item" href="3d-tilt-flatten.html"><span class="num">12</span>3D Tilt Flatten</a><a class="card item" href="section-dots.html"><span class="num">13</span>Section Dots</a><a class="card item" href="letter-spread.html"><span class="num">14</span>Letter Spread</a><a class="card item" href="depth-tunnel.html"><span class="num">15</span>Depth Tunnel</a><a class="card item" href="sticky-cta.html"><span class="num">16</span>Sticky CTA</a><a class="card item" href="scrub-sequence.html"><span class="num">17</span>Scrub Sequence</a><a class="card item" href="scatter-gallery.html"><span class="num">18</span>Scatter Gallery</a><a class="card item" href="collapsing-strips.html"><span class="num">19</span>Collapsing Strips</a><a class="card item" href="zoom-out-grid.html"><span class="num">20</span>Zoom-out Grid</a></div></section>
+</body></html>

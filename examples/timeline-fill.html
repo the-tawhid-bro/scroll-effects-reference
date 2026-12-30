@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Timeline Fill — Scroll Effects Reference</title>
+<!-- Ready-to-use example: open this file in a browser and scroll.
+     Part of https://github.com/the-tawhid-bro/scroll-effects-reference -->
+<style>
+:root{--paper:#F6F5F1;--ink:#16130E;--accent:#FF3B1F;--card:#FFFFFF;--line:#E3DED2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);
+background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.tag{position:fixed;top:14px;left:14px;z-index:50;background:var(--ink);color:var(--paper);
+padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.tag b{color:var(--accent)}
+.hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;font-size:13px;
+background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;text-align:center}
+h1{font-size:clamp(40px,8vw,96px);line-height:.95;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:clamp(28px,5vw,52px);margin:0 0 12px;letter-spacing:-.01em}
+p{max-width:560px;font-size:18px;line-height:1.55;color:#4A453A}
+.accent{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;
+box-shadow:0 10px 30px rgba(22,19,14,.07);text-align:left}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.tl{position:relative;width:min(640px,100%);text-align:left;padding-left:56px}
+.track{position:absolute;left:17px;top:0;bottom:0;width:4px;background:var(--line);border-radius:4px}
+.fill{position:absolute;left:17px;top:0;width:4px;height:100%;background:var(--accent);border-radius:4px;
+transform-origin:top;transform:scaleY(0)}
+.step{position:relative;padding:56px 0}
+.dot{position:absolute;left:-56px;top:66px;width:38px;height:38px;border-radius:50%;
+background:var(--card);border:4px solid var(--line);transition:all .3s}
+.step.on .dot{background:var(--accent);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="tag"><b>08</b> Timeline Fill</div>
+
+<section><h1>Timeline Fill</h1><p>The line fills and steps light up as you scroll.</p></section>
+<section><div class="tl" id="tl"><div class="track"></div><div class="fill" id="fill"></div><div class="step"><div class="dot"></div><div><h2>Research</h2><p>Step 1 of the process.</p></div></div><div class="step"><div class="dot"></div><div><h2>Wireframes</h2><p>Step 2 of the process.</p></div></div><div class="step"><div class="dot"></div><div><h2>Visual design</h2><p>Step 3 of the process.</p></div></div><div class="step"><div class="dot"></div><div><h2>Handoff</h2><p>Step 4 of the process.</p></div></div></div></section>
+
+<div class="hint">Scroll ↓</div>
+<script>
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+function onScroll(fn){const run=()=>fn();addEventListener('scroll',run,{passive:true});addEventListener('resize',run);run();}
+function sectionProgress(el){const r=el.getBoundingClientRect();const total=el.offsetHeight-innerHeight;
+  return clamp(-r.top/Math.max(total,1));}
+
+const tl=document.getElementById('tl'),fill=document.getElementById('fill'),steps=[...document.querySelectorAll('.step')];
+onScroll(()=>{const r=tl.getBoundingClientRect();
+const p=clamp((innerHeight*.7-r.top)/r.height);fill.style.transform=`scaleY(${p})`;
+steps.forEach((s,i)=>s.classList.toggle('on',p>=(i+.4)/steps.length));});
+</script>
+</body>
+</html>

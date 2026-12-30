@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. 3D Tilt Flatten — Scroll Effects Reference</title>
+<!-- Ready-to-use example: open this file in a browser and scroll.
+     Part of https://github.com/the-tawhid-bro/scroll-effects-reference -->
+<style>
+:root{--paper:#F6F5F1;--ink:#16130E;--accent:#FF3B1F;--card:#FFFFFF;--line:#E3DED2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);
+background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.tag{position:fixed;top:14px;left:14px;z-index:50;background:var(--ink);color:var(--paper);
+padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.tag b{color:var(--accent)}
+.hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;font-size:13px;
+background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;text-align:center}
+h1{font-size:clamp(40px,8vw,96px);line-height:.95;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:clamp(28px,5vw,52px);margin:0 0 12px;letter-spacing:-.01em}
+p{max-width:560px;font-size:18px;line-height:1.55;color:#4A453A}
+.accent{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;
+box-shadow:0 10px 30px rgba(22,19,14,.07);text-align:left}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.stage{height:300vh}.pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1100px}
+.dash{width:min(820px,92vw);aspect-ratio:16/10;border-radius:22px;background:var(--card);
+border:1px solid var(--line);box-shadow:0 40px 80px rgba(22,19,14,.20);padding:26px;text-align:left;will-change:transform}
+.bar{height:14px;border-radius:8px;background:var(--line);margin:14px 0}
+.bar.a{background:var(--accent);width:46%}.bar.b{width:72%}.bar.c{width:58%}
+</style>
+</head>
+<body>
+<div class="tag"><b>12</b> 3D Tilt Flatten</div>
+
+<div class="stage" id="stage"><div class="pin"><h2>3D Tilt Flatten</h2>
+<div class="dash" id="dash"><div class="bar a"></div><div class="bar b"></div><div class="bar c"></div>
+<div class="bar b"></div><div class="bar c"></div></div></div></div>
+<section><h2>Flat and readable</h2><p>The tilted dashboard rotates to face you as you scroll.</p></section>
+
+<div class="hint">Scroll ↓</div>
+<script>
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+function onScroll(fn){const run=()=>fn();addEventListener('scroll',run,{passive:true});addEventListener('resize',run);run();}
+function sectionProgress(el){const r=el.getBoundingClientRect();const total=el.offsetHeight-innerHeight;
+  return clamp(-r.top/Math.max(total,1));}
+
+const stage=document.getElementById('stage'),dash=document.getElementById('dash');
+onScroll(()=>{const p=sectionProgress(stage);
+dash.style.transform=`rotateX(${(1-p)*32}deg) scale(${.86+p*.14})`;});
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13. Section Dots — Scroll Effects Reference</title>
+<!-- Ready-to-use example: open this file in a browser and scroll.
+     Part of https://github.com/the-tawhid-bro/scroll-effects-reference -->
+<style>
+:root{--paper:#F6F5F1;--ink:#16130E;--accent:#FF3B1F;--card:#FFFFFF;--line:#E3DED2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);
+background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.tag{position:fixed;top:14px;left:14px;z-index:50;background:var(--ink);color:var(--paper);
+padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.tag b{color:var(--accent)}
+.hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;font-size:13px;
+background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;text-align:center}
+h1{font-size:clamp(40px,8vw,96px);line-height:.95;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:clamp(28px,5vw,52px);margin:0 0 12px;letter-spacing:-.01em}
+p{max-width:560px;font-size:18px;line-height:1.55;color:#4A453A}
+.accent{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;
+box-shadow:0 10px 30px rgba(22,19,14,.07);text-align:left}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;
+display:flex;flex-direction:column;gap:14px}
+.dots a{width:12px;height:12px;border-radius:50%;background:#C9C2B2;transition:all .3s}
+.dots a.on{background:var(--accent);transform:scale(1.45)}
+</style>
+</head>
+<body>
+<div class="tag"><b>13</b> Section Dots</div>
+<nav class="dots"><a href="#s1" aria-label="Section 1"></a><a href="#s2" aria-label="Section 2"></a><a href="#s3" aria-label="Section 3"></a><a href="#s4" aria-label="Section 4"></a><a href="#s5" aria-label="Section 5"></a></nav><section id="s1"><h1>Section 1</h1><p>Use the dots on the right, or just scroll.</p></section><section id="s2"><h1>Section 2</h1><p>Use the dots on the right, or just scroll.</p></section><section id="s3"><h1>Section 3</h1><p>Use the dots on the right, or just scroll.</p></section><section id="s4"><h1>Section 4</h1><p>Use the dots on the right, or just scroll.</p></section><section id="s5"><h1>Section 5</h1><p>Use the dots on the right, or just scroll.</p></section>
+<div class="hint">Scroll ↓</div>
+<script>
+const secs=[...document.querySelectorAll('section')],dots=[...document.querySelectorAll('.dots a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+const i=secs.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',i===j));}}),{threshold:.55});
+secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

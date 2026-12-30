@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Sticky Headers — Scroll Effects Reference</title>
+<!-- Ready-to-use example: open this file in a browser and scroll.
+     Part of https://github.com/the-tawhid-bro/scroll-effects-reference -->
+<style>
+:root{--paper:#F6F5F1;--ink:#16130E;--accent:#FF3B1F;--card:#FFFFFF;--line:#E3DED2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);
+background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.tag{position:fixed;top:14px;left:14px;z-index:50;background:var(--ink);color:var(--paper);
+padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.tag b{color:var(--accent)}
+.hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;font-size:13px;
+background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;text-align:center}
+h1{font-size:clamp(40px,8vw,96px);line-height:.95;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:clamp(28px,5vw,52px);margin:0 0 12px;letter-spacing:-.01em}
+p{max-width:560px;font-size:18px;line-height:1.55;color:#4A453A}
+.accent{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;
+box-shadow:0 10px 30px rgba(22,19,14,.07);text-align:left}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;
+padding:26px 32px;transition:all .35s ease;background:transparent}
+header.scrolled{padding:12px 32px;background:rgba(246,245,241,.92);backdrop-filter:blur(10px);
+box-shadow:0 6px 24px rgba(22,19,14,.10);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:22px}nav{display:flex;gap:22px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="tag"><b>01</b> Sticky Headers</div>
+
+<header id="hdr"><div class="logo">Brand<span class="accent">.</span></div>
+<nav><span>Work</span><span>Studio</span><span>Contact</span></nav></header>
+<section><h1>Sticky<br>Headers</h1><p>The header shrinks and gains a background once you scroll. Keep going ↓</p></section>
+<section><h2>Still reachable</h2><p>Navigation stays one tap away on long pages.</p></section>
+<section><h2>End</h2><p>Scroll back up — the header relaxes again.</p></section>
+
+<div class="hint">Scroll ↓</div>
+<script>
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>60),{passive:true});
+</script>
+</body>
+</html>

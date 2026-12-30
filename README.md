@@ -2,7 +2,24 @@
 
 A practical reference of **20 scroll effects** for modern websites: what each one does, when to use it, and how to build it with CSS, GSAP ScrollTrigger, or Framer Motion.
 
-Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://www.instagram.com/crownzdesigns/) — [watch the reel](https://www.instagram.com/reel/DhWTlKhho9L/). All notes and recipes here are original summaries written for reference while building sites and videos.
+Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://www.instagram.com/crownzdesigns/) — [watch the reel](https://www.instagram.com/reel/DhWTlKhho9L/). Frames in `visuals/` are screenshots from that reel, kept for reference with credit; all notes, recipes, and example code here are original.
+
+![All 20 scroll effects](visuals/contact-sheet.jpg)
+
+*Frames cut from the original reel, credited below. Each effect section also
+carries its own frame.*
+
+## What's in this repo
+
+- **`visuals/`** — one frame per effect cut from the showcase reel, plus the
+  contact sheet above.
+- **`examples/`** — ready-to-use code: one self-contained HTML file per
+  effect (vanilla CSS/JS, no build step). Open
+  [`examples/index.html`](examples/index.html) and scroll, or copy an example
+  straight into your project.
+- **`skills/scroll-effects/SKILL.md`** — an AI agent skill: how to choose an
+  effect for a job, adapt the example to vanilla / Framer Motion / GSAP, and
+  the rules that always apply. `AGENTS.md` points agents at it.
 
 ## The 20 effects
 
@@ -31,6 +48,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 
 ## 1. Sticky Headers
 
+![sticky-headers](visuals/01-sticky-headers.jpg)
+
+**Ready-to-use example:** [`examples/sticky-headers.html`](examples/sticky-headers.html) — open it and scroll.
+
 **What it does:** Header shrinks, gains a background/shadow, or swaps content once the page scrolls past a point.
 
 **Best for:** Any site with long pages; keeps navigation reachable.
@@ -40,6 +61,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 **Difficulty:** Easy
 
 ## 2. Footer Reveal
+
+![footer-reveal](visuals/02-footer-reveal.jpg)
+
+**Ready-to-use example:** [`examples/footer-reveal.html`](examples/footer-reveal.html) — open it and scroll.
 
 **What it does:** Footer sits fixed behind the page and is uncovered as the main content scrolls up past it.
 
@@ -51,6 +76,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 
 ## 3. Scale-up Headline
 
+![scale-up-headline](visuals/03-scale-up-headline.jpg)
+
+**Ready-to-use example:** [`examples/scale-up-headline.html`](examples/scale-up-headline.html) — open it and scroll.
+
 **What it does:** A headline grows from small to huge (or zooms toward the viewer) tied to scroll progress.
 
 **Best for:** Hero/section intros, product launches.
@@ -60,6 +89,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 **Difficulty:** Easy
 
 ## 4. Card Flip In
+
+![card-flip-in](visuals/04-card-flip-in.jpg)
+
+**Ready-to-use example:** [`examples/card-flip-in.html`](examples/card-flip-in.html) — open it and scroll.
 
 **What it does:** Cards rotate on the X/Y axis into place as they enter the viewport, often staggered.
 
@@ -71,6 +104,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 
 ## 5. Skew Scroll
 
+![skew-scroll](visuals/05-skew-scroll.jpg)
+
+**Ready-to-use example:** [`examples/skew-scroll.html`](examples/skew-scroll.html) — open it and scroll.
+
 **What it does:** Content skews/leans based on scroll velocity, then settles back when scrolling stops.
 
 **Best for:** Playful portfolios, award-style sites.
@@ -80,6 +117,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 **Difficulty:** Medium
 
 ## 6. Expanding Video
+
+![expanding-video](visuals/06-expanding-video.jpg)
+
+**Ready-to-use example:** [`examples/expanding-video.html`](examples/expanding-video.html) — open it and scroll.
 
 **What it does:** A small video/image card expands to full-bleed width/height as you scroll.
 
@@ -91,6 +132,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 
 ## 7. Cards Fan Out
 
+![cards-fan-out](visuals/07-cards-fan-out.jpg)
+
+**Ready-to-use example:** [`examples/cards-fan-out.html`](examples/cards-fan-out.html) — open it and scroll.
+
 **What it does:** A stacked deck of cards spreads into a fan/row as the section scrolls.
 
 **Best for:** Testimonials, team, product variants.
@@ -100,6 +145,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 **Difficulty:** Medium
 
 ## 8. Timeline Fill
+
+![timeline-fill](visuals/08-timeline-fill.jpg)
+
+**Ready-to-use example:** [`examples/timeline-fill.html`](examples/timeline-fill.html) — open it and scroll.
 
 **What it does:** A progress line fills down a timeline while steps light up as the fill reaches them.
 
@@ -111,6 +160,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 
 ## 9. Text Mask Window
 
+![text-mask-window](visuals/09-text-mask-window.jpg)
+
+**Ready-to-use example:** [`examples/text-mask-window.html`](examples/text-mask-window.html) — open it and scroll.
+
 **What it does:** Huge text acts as a window: an image/video shows through the letters, often zooming out to reveal the full scene.
 
 **Best for:** Hero statements, brand moments.
@@ -120,6 +173,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 **Difficulty:** Medium
 
 ## 10. Zigzag Slide-in
+
+![zigzag-slide-in](visuals/10-zigzag-slide-in.jpg)
+
+**Ready-to-use example:** [`examples/zigzag-slide-in.html`](examples/zigzag-slide-in.html) — open it and scroll.
 
 **What it does:** Rows alternate sliding in from left and right as they enter.
 
@@ -131,6 +188,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 
 ## 11. Pinned Phone
 
+![pinned-phone](visuals/11-pinned-phone.jpg)
+
+**Ready-to-use example:** [`examples/pinned-phone.html`](examples/pinned-phone.html) — open it and scroll.
+
 **What it does:** A phone mockup stays pinned while screens/features change beside or inside it as you scroll.
 
 **Best for:** App landing pages.
@@ -140,6 +201,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 **Difficulty:** Medium
 
 ## 12. 3D Tilt Flatten
+
+![3d-tilt-flatten](visuals/12-3d-tilt-flatten.jpg)
+
+**Ready-to-use example:** [`examples/3d-tilt-flatten.html`](examples/3d-tilt-flatten.html) — open it and scroll.
 
 **What it does:** A tilted 3D card/dashboard screenshot rotates flat to face the viewer on scroll.
 
@@ -151,6 +216,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 
 ## 13. Section Dots
 
+![section-dots](visuals/13-section-dots.jpg)
+
+**Ready-to-use example:** [`examples/section-dots.html`](examples/section-dots.html) — open it and scroll.
+
 **What it does:** Side dot navigation highlights the current section and clicking scrolls to it.
 
 **Best for:** One-page sites, presentations, docs.
@@ -160,6 +229,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 **Difficulty:** Easy
 
 ## 14. Letter Spread
+
+![letter-spread](visuals/14-letter-spread.jpg)
+
+**Ready-to-use example:** [`examples/letter-spread.html`](examples/letter-spread.html) — open it and scroll.
 
 **What it does:** Headline letters spread apart (letter-spacing grows) or scatter as you scroll.
 
@@ -171,6 +244,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 
 ## 15. Depth Tunnel
 
+![depth-tunnel](visuals/15-depth-tunnel.jpg)
+
+**Ready-to-use example:** [`examples/depth-tunnel.html`](examples/depth-tunnel.html) — open it and scroll.
+
 **What it does:** Layers/rings zoom past the camera creating a tunnel/fly-through effect.
 
 **Best for:** Immersive intros, 3D-feel storytelling.
@@ -180,6 +257,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 **Difficulty:** Hard
 
 ## 16. Sticky CTA
+
+![sticky-cta](visuals/16-sticky-cta.jpg)
+
+**Ready-to-use example:** [`examples/sticky-cta.html`](examples/sticky-cta.html) — open it and scroll.
 
 **What it does:** A call-to-action bar/button sticks to the bottom (or top) after the hero, sometimes morphing.
 
@@ -191,6 +272,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 
 ## 17. Scrub Sequence
 
+![scrub-sequence](visuals/17-scrub-sequence.jpg)
+
+**Ready-to-use example:** [`examples/scrub-sequence.html`](examples/scrub-sequence.html) — open it and scroll.
+
 **What it does:** Scroll position scrubs through an image sequence / frame-by-frame animation (like Apple product pages).
 
 **Best for:** Product rotations, exploded views, storytelling.
@@ -200,6 +285,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 **Difficulty:** Hard
 
 ## 18. Scatter Gallery
+
+![scatter-gallery](visuals/18-scatter-gallery.jpg)
+
+**Ready-to-use example:** [`examples/scatter-gallery.html`](examples/scatter-gallery.html) — open it and scroll.
 
 **What it does:** Gallery images start scattered/rotated and assemble into a neat grid (or the reverse).
 
@@ -211,6 +300,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 
 ## 19. Collapsing Strips
 
+![collapsing-strips](visuals/19-collapsing-strips.jpg)
+
+**Ready-to-use example:** [`examples/collapsing-strips.html`](examples/collapsing-strips.html) — open it and scroll.
+
 **What it does:** Full-height strips/panels collapse into a compact list as you scroll, revealing the next section.
 
 **Best for:** Service lists, menus, chapter indexes.
@@ -220,6 +313,10 @@ Inspired by the "20 Scroll Effects Pt. 2" showcase by [@crownzdesigns](https://w
 **Difficulty:** Medium
 
 ## 20. Zoom-out Grid
+
+![zoom-out-grid](visuals/20-zoom-out-grid.jpg)
+
+**Ready-to-use example:** [`examples/zoom-out-grid.html`](examples/zoom-out-grid.html) — open it and scroll.
 
 **What it does:** Starts zoomed into one tile, then zooms out to reveal the whole grid/mosaic.
 

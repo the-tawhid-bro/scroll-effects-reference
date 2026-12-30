@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18. Scatter Gallery — Scroll Effects Reference</title>
+<!-- Ready-to-use example: open this file in a browser and scroll.
+     Part of https://github.com/the-tawhid-bro/scroll-effects-reference -->
+<style>
+:root{--paper:#F6F5F1;--ink:#16130E;--accent:#FF3B1F;--card:#FFFFFF;--line:#E3DED2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);
+background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.tag{position:fixed;top:14px;left:14px;z-index:50;background:var(--ink);color:var(--paper);
+padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.tag b{color:var(--accent)}
+.hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;font-size:13px;
+background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;text-align:center}
+h1{font-size:clamp(40px,8vw,96px);line-height:.95;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:clamp(28px,5vw,52px);margin:0 0 12px;letter-spacing:-.01em}
+p{max-width:560px;font-size:18px;line-height:1.55;color:#4A453A}
+.accent{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;
+box-shadow:0 10px 30px rgba(22,19,14,.07);text-align:left}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.stage{height:320vh}.pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(3,150px);gap:14px;margin-top:26px}
+.tile{height:150px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+color:#fff;font-size:34px;font-weight:900;will-change:transform}
+@media(max-width:560px){.grid{grid-template-columns:repeat(3,96px)}.tile{height:96px}}
+</style>
+</head>
+<body>
+<div class="tag"><b>18</b> Scatter Gallery</div>
+
+<div class="stage" id="stage"><div class="pin"><h2>Scatter Gallery</h2><div class="grid"><div class="tile" style="background:hsl(0 80% 62%)">1</div><div class="tile" style="background:hsl(40 80% 62%)">2</div><div class="tile" style="background:hsl(80 80% 62%)">3</div><div class="tile" style="background:hsl(120 80% 62%)">4</div><div class="tile" style="background:hsl(160 80% 62%)">5</div><div class="tile" style="background:hsl(200 80% 62%)">6</div><div class="tile" style="background:hsl(240 80% 62%)">7</div><div class="tile" style="background:hsl(280 80% 62%)">8</div><div class="tile" style="background:hsl(320 80% 62%)">9</div></div></div></div>
+<section><h2>Assembled</h2><p>Scattered tiles settle into a neat grid.</p></section>
+
+<div class="hint">Scroll ↓</div>
+<script>
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+function onScroll(fn){const run=()=>fn();addEventListener('scroll',run,{passive:true});addEventListener('resize',run);run();}
+function sectionProgress(el){const r=el.getBoundingClientRect();const total=el.offsetHeight-innerHeight;
+  return clamp(-r.top/Math.max(total,1));}
+
+const stage=document.getElementById('stage'),tiles=[...document.querySelectorAll('.tile')];
+const seeds=tiles.map((_,i)=>({x:Math.sin(i*7.3)*260,y:Math.cos(i*5.1)*200,r:Math.sin(i*3.7)*38}));
+onScroll(()=>{const p=sectionProgress(stage),q=1-p;
+tiles.forEach((t,i)=>t.style.transform=
+`translate(${seeds[i].x*q}px,${seeds[i].y*q}px) rotate(${seeds[i].r*q}deg)`);});
+</script>
+</body>
+</html>

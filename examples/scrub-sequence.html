@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17. Scrub Sequence — Scroll Effects Reference</title>
+<!-- Ready-to-use example: open this file in a browser and scroll.
+     Part of https://github.com/the-tawhid-bro/scroll-effects-reference -->
+<style>
+:root{--paper:#F6F5F1;--ink:#16130E;--accent:#FF3B1F;--card:#FFFFFF;--line:#E3DED2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);
+background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.tag{position:fixed;top:14px;left:14px;z-index:50;background:var(--ink);color:var(--paper);
+padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.tag b{color:var(--accent)}
+.hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;font-size:13px;
+background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;text-align:center}
+h1{font-size:clamp(40px,8vw,96px);line-height:.95;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:clamp(28px,5vw,52px);margin:0 0 12px;letter-spacing:-.01em}
+p{max-width:560px;font-size:18px;line-height:1.55;color:#4A453A}
+.accent{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;
+box-shadow:0 10px 30px rgba(22,19,14,.07);text-align:left}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.stage{height:400vh}.pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+canvas{width:min(560px,90vw);aspect-ratio:1;background:var(--card);border:1px solid var(--line);border-radius:24px}
+.count{font-variant-numeric:tabular-nums;font-weight:700}
+</style>
+</head>
+<body>
+<div class="tag"><b>17</b> Scrub Sequence</div>
+
+<div class="stage" id="stage"><div class="pin"><h2>Scrub Sequence</h2>
+<canvas id="cv" width="640" height="640"></canvas><div class="count" id="count">frame 001 / 120</div></div></div>
+<section><h2>Frame by frame</h2><p>Here frames are drawn procedurally; in production, preload image frames and draw the matching one to canvas.</p></section>
+
+<div class="hint">Scroll ↓</div>
+<script>
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+function onScroll(fn){const run=()=>fn();addEventListener('scroll',run,{passive:true});addEventListener('resize',run);run();}
+function sectionProgress(el){const r=el.getBoundingClientRect();const total=el.offsetHeight-innerHeight;
+  return clamp(-r.top/Math.max(total,1));}
+
+const stage=document.getElementById('stage'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),
+count=document.getElementById('count'),FRAMES=120;
+function draw(f){const t=f/(FRAMES-1);ctx.clearRect(0,0,640,640);
+ctx.save();ctx.translate(320,320);ctx.rotate(t*Math.PI*2);
+const s=.55+t*.6;ctx.scale(s,s);
+ctx.fillStyle='#FF3B1F';ctx.beginPath();ctx.roundRect(-130,-130,260,260,36);ctx.fill();
+ctx.fillStyle='#F6F5F1';ctx.beginPath();ctx.arc(0,0,58,0,7);ctx.fill();ctx.restore();
+count.textContent=`frame ${String(f+1).padStart(3,'0')} / ${FRAMES}`;}
+onScroll(()=>draw(Math.round(sectionProgress(stage)*(FRAMES-1))));
+</script>
+</body>
+</html>
